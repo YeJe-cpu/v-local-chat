@@ -15,7 +15,7 @@ relationship has no handy tool. Most similar tools only support old WeChat versi
 into the tool. This project does one thing well: **deterministically reorganize raw messages into a form
 both humans and LLMs can read.**
 
-## Highlights (original work in this project)
+## Highlights
 
 - **Deterministic speaker attribution** — each message's sender comes from database facts, not LLM
   guessing; non-friend group members are resolved to real names via a **group roster** built from
@@ -65,5 +65,10 @@ python3 panel/server.py        # open http://127.0.0.1:5678
 
 - License: non-commercial, source-available — see [`LICENSE`](LICENSE) (view / learn / personal use;
   **no commercial use or resale**).
-- Credits & sources: see [`NOTICES.md`](NOTICES.md). The key/decryption technique references several
-  public projects; this repo contains none of their source code.
+- **Special thanks to [Yichen (逸尘)](https://github.com/mcncarl).** This project started from
+  [yichen-wechat-local-vault](https://github.com/mcncarl/yichen-skills/tree/main/yichen-wechat-local-vault),
+  part of the [yichen-skills](https://github.com/mcncarl/yichen-skills). Some base functions in
+  `engine/vault.py` are taken or adapted from it, kept here with the author's consent; Yichen retains
+  all rights to those parts.
+- Function-by-function mapping and other references: see [`NOTICES.md`](NOTICES.md). This repo does not
+  include a key-capture script.

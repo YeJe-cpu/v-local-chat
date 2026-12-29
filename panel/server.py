@@ -44,7 +44,7 @@ V2_MAGIC = bytes.fromhex("070856320807")
 
 app = Flask(__name__, template_folder="templates", static_folder="static")
 
-# 读取/分析引擎（本项目原创，clean-room 实现）。面板直接调用它，不再 shell 外部脚本。
+# 读取/分析引擎（部分基础函数来源见 NOTICES.md）。面板直接调用它，不再 shell 外部脚本。
 sys.path.insert(0, str(Path(__file__).parent.parent / "engine"))
 import vault as engine
 

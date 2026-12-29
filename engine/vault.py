@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """
-v-local-chat 读取/分析引擎（原创，clean-room 实现）。
+v-local-chat 读取/分析引擎。
 
-职责：读取"已经解密到本地的"聊天库，产出结构化消息，并做我们原创的加工——
+职责：读取"已经解密到本地的"聊天库，产出结构化消息，并做进一步加工——
 引用回复/@提及还原、群成员昵称花名册反解、表情归一化、图片/视频解密提取。
 
-不含也不再分发任何第三方项目的源码。密钥获取与库解密属一次性环境准备，
+来源：部分基础函数沿用或改写自逸尘（Yichen）的 yichen-wechat-local-vault
+（https://github.com/mcncarl/yichen-skills），经作者同意保留，函数对照见 NOTICES.md。
+
+密钥获取与库解密属一次性环境准备，
 其技术方法见 docs/key-extraction-technique.md，本引擎只消费已解密的明文库。
 """
 
@@ -86,7 +89,7 @@ def normalize_emoji(text: str) -> str:
     return _EMOJI_RE.sub(lambda m: WECHAT_EMOJI.get(m.group(1), m.group(0)), text)
 
 
-# ---------------- 低层辅助 ----------------
+# ---------------- 低层辅助（多数沿用或改写自逸尘 yichen-wechat-local-vault，见 NOTICES.md）----------------
 def connect(path: Path) -> sqlite3.Connection:
     con = sqlite3.connect(path)
     con.row_factory = sqlite3.Row
@@ -176,7 +179,7 @@ def load_name2id(con):
     return m
 
 
-# ---------------- 原创加工：昵称/引用/@ ----------------
+# ---------------- 加工：昵称/引用/@ ----------------
 def resolve_name(username, contacts, roster=None):
     if not username:
         return ""
@@ -189,6 +192,7 @@ def resolve_name(username, contacts, roster=None):
 
 
 def parse_sender_prefix(content):
+    # 沿用自逸尘 yichen-wechat-local-vault，见 NOTICES.md。
     # 群消息内容常以 `发送人id:\n正文` 开头（id 可能是 wxid_/gh_/微信号别名）。
     # 只要前缀不是聊天室 id，就当作发送人前缀剥掉。
     if ":\n" not in content:
@@ -374,6 +378,7 @@ def expand_merged_forward(content, max_items=40):
     return "\n".join(lines)
 
 
+# 改写自逸尘 yichen-wechat-local-vault，见 NOTICES.md。
 def format_content(local_type, content):
     base, sub = split_msg_type(local_type)
     if base == 3:
@@ -426,6 +431,7 @@ def format_content(local_type, content):
     return normalize_emoji(content.strip())
 
 
+# 改写自逸尘 yichen-wechat-local-vault，见 NOTICES.md。
 def _row_to_message(row, chat, contacts, name2id, roster):
     lt = row["local_type"]
     ts = int(row["create_time"] or 0)
@@ -524,7 +530,7 @@ def resolve_chat_username(query, decrypted_dir=None):
 
 def get_chat_history(username, start_ts=None, end_ts=None, limit=_DEFAULT_LIMIT,
                      resolve_media=True):
-    """读取某会话某时间段的消息，含我们原创的引用/@/花名册/表情加工。
+    """读取某会话某时间段的消息，含引用/@/花名册/表情加工。
 
     limit 语义（踩过坑，别改回去）：**给了时间范围就默认取全量**——否则用户拉一整月
     却被默认条数悄悄截断，会误以为"这天数据没了"。只有完全不给时间范围时才兜底截断，
@@ -596,7 +602,7 @@ def search_contacts(query, decrypted_dir=None):
     return out[:20]
 
 
-# ---------------- 图片/视频提取（原创：含 AES 1040 字节色差修复）----------------
+# ---------------- 图片/视频提取（含 AES 1040 字节色差修复）----------------
 def _find_wechat_data_dir():
     if os.environ.get("VLC_WECHAT_DATA_DIR"):
         return Path(os.environ["VLC_WECHAT_DATA_DIR"]).expanduser()

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-第二步：用密钥把 SQLCipher 加密库解密成明文 SQLite（clean-room 实现）。
+第二步：用密钥把 SQLCipher 加密库解密成明文 SQLite。逐页解密流程参考了逸尘的 yichen-wechat-local-vault，见 NOTICES.md。
 
 前提：你已按 docs/01-获取密钥-指引.md 拿到密钥（每个库一把 32 字节密钥，
 存成 keys.json，形如 {"contact": "<64位hex>", "message_0": "...", ...}）。

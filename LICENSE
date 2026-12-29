@@ -21,11 +21,14 @@ following conditions:
 3. Preserve attribution. Any permitted fork or excerpt must keep this license
    and the notices in NOTICES.md.
 
-4. Respect third-party materials. The key-acquisition and decryption technique
-   referenced by this project originates from publicly documented methods in
-   third-party projects (see NOTICES.md). This repository does not include or
-   redistribute their source code. Their terms remain in effect for those
-   upstream materials.
+4. Respect third-party materials. Parts of engine/vault.py are taken or adapted
+   from yichen-wechat-local-vault by Yichen
+   (https://github.com/mcncarl/yichen-skills), as listed in NOTICES.md. Yichen
+   retains all rights to those parts. They are included here with the author's
+   consent, remain subject to the original project's license, and are not
+   relicensed by this document; contact Yichen for commercial use or further
+   redistribution of them. Other referenced projects are listed in NOTICES.md,
+   and their terms remain in effect for their materials.
 
 5. Privacy and compliance are your responsibility. Use only on data you own and
    are authorized to access. Do not commit real keys, databases, chat records,

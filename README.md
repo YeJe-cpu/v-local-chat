@@ -65,7 +65,7 @@
 
 同类工具大多只吃老版本，聊天软件一升级就集体失效。本项目走的是另一条更稳的路，在**当前最新版**上实测跑通。为什么别家在新版全线阵亡，作者写过一篇复盘：[《我把某聊天软件的加密系统拆了》](https://x.com/leaf_sanren/status/2073069608437764266)。
 
-但"能解密"只是入场券。真正的价值在**拿到数据之后怎么用**，这一层才是原创：
+但"能解密"只是入场券。真正的价值在**拿到数据之后怎么用**，这一层是我们重点做的：
 
 - **谁说了什么，绝不认错。** 发言人来自数据库事实，不靠猜。哪怕是没加好友、没备注的群成员，也能反解出真名——别人只能显示一串乱码 id。
 
@@ -140,7 +140,9 @@ python3 panel/server.py            # 打开 http://127.0.0.1:5678
 
 许可：非商业 source-available，见 [`LICENSE`](LICENSE)（可看 / 可学 / 可自用，禁止商用与再售）。
 
-致谢与来源见 [`NOTICES.md`](NOTICES.md)。密钥 / 解密的技术方法参考自多个公开项目，本仓库不包含、不再分发其抓取器源码。
+**特别感谢[逸尘（Yichen）](https://github.com/mcncarl)。** 本项目最早基于他的 [yichen-skills](https://github.com/mcncarl/yichen-skills) 中的 [yichen-wechat-local-vault](https://github.com/mcncarl/yichen-skills/tree/main/yichen-wechat-local-vault) 使用和改进，`engine/vault.py` 有一部分基础函数沿用或改写自该项目，经作者同意保留，权利归逸尘所有。
+
+具体函数对照和其他参考项目见 [`NOTICES.md`](NOTICES.md)。本仓库不包含密钥抓取脚本。
 
 <br>
 
